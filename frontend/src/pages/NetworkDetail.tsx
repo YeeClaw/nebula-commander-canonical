@@ -386,7 +386,7 @@ export const NetworkDetail: React.FC = () => {
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Nebula's listen.read_buffer and listen.write_buffer. The kernel's default buffer drops packets
                   during short bursts on fast links, which slows TCP through the tunnel. 0 keeps the system default.
-                  Only Linux and Android nodes use these values. Every node in this network restarts Nebula after a change.
+                  Only Linux nodes use these values. Every node in this network restarts Nebula after a change.
                 </p>
                 {buffersError && <p className="text-sm text-red-600 dark:text-red-400">{buffersError}</p>}
               </div>

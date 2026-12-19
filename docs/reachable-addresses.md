@@ -124,7 +124,7 @@ Rules:
 
 - `0` leaves the key out, and the node keeps the kernel default.
 - Other values must be between 64 KiB and 256 MiB.
-- Only Nebula on Linux and Android reads these keys. On Linux it sets them with
+- Only Nebula on Linux reads these keys. It sets them with
   `SO_RCVBUFFORCE`/`SO_SNDBUFFORCE`, so `net.core.rmem_max` does not cap them
   for a Nebula with `CAP_NET_ADMIN`, which ncclient already has.
 - Changing either value restarts Nebula on every node in the network.

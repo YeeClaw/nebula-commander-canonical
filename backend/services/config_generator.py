@@ -23,10 +23,11 @@ DEFAULT_LISTEN_PORT = 4242
 # Nebula's listen.read_buffer / listen.write_buffer in bytes, for networks that don't set
 # their own. The kernel default (net.core.rmem_default, ~208 KiB) holds about 3 ms of
 # traffic at 500 Mbit/s, so a short stall in nebula overflows it and the kernel drops
-# packets before nebula reads them - which TCP through the tunnel sees as loss. 10 MiB is
-# the value in Nebula's example config. Only Nebula on Linux and Android reads these keys; it
-# sets them with SO_RCVBUFFORCE/SO_SNDBUFFORCE, which ncclient's CAP_NET_ADMIN allows,
-# so net.core.rmem_max does not cap them.
+# packets before nebula reads them - which TCP through the tunnel sees as loss. The kernel
+# doubles the 10 MiB default to 20 MiB, enough for stalls well over 100 ms at 500 Mbit/s.
+# Only Nebula on Linux reads these keys (udp/udp_linux.go; Android builds use
+# udp_generic.go); it sets them with SO_RCVBUFFORCE/SO_SNDBUFFORCE, which ncclient's
+# CAP_NET_ADMIN allows, so net.core.rmem_max does not cap them.
 DEFAULT_LISTEN_BUFFER = 10 * 1024 * 1024
 # 0 = leave the key out (the kernel default). Anything else must be in this range.
 MIN_LISTEN_BUFFER = 64 * 1024
